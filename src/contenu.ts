@@ -9,7 +9,7 @@ export const profil = {
   github: 'https://github.com/BeluchyGracia841',
   // Remplis ces champs pour afficher les liens dans la section Contact.
   linkedin: '',
-  email: '',
+  email: 'beluchygracia64@gmail.com',
 };
 
 export const couches = [

@@ -135,12 +135,13 @@ export default function App() {
         <section id="contact" className="ecran" data-scene="contact">
           <div className="colonne">
             <h2>Un projet, un poste, un stage ?</h2>
-            <p className="intro">Je suis disponible pour un emploi, un stage ou une mission freelance. Mon code et mes projets sont sur GitHub.</p>
+            <p className="intro">Je suis disponible pour un emploi, un stage ou une mission freelance. Écris-moi pour en parler.</p>
             <div className="actions">
               {profil.email && <a className="bouton plein" href={`mailto:${profil.email}`}>M'écrire</a>}
               {profil.linkedin && <a className="bouton" href={profil.linkedin}>LinkedIn</a>}
               <a className={`bouton ${profil.email ? '' : 'plein'}`} href={profil.github}>GitHub</a>
             </div>
+            {profil.email && <p className="outils">{profil.email}</p>}
           </div>
         </section>
       </main>
