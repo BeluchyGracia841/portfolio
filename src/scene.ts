@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { choix } from './couche';
 import traces from './traces.json';
 
 const CYAN = 0x5ccfe6, OR = 0xffb454, VERT = 0xa6e08a, ROUGE = 0xff7b72;
@@ -9,11 +10,9 @@ const CYAN = 0x5ccfe6, OR = 0xffb454, VERT = 0xa6e08a, ROUGE = 0xff7b72;
 type Etat = { ecart: number; couches: [number, number, number]; pile: number; projet: number; tour: number };
 const ETATS: Record<string, Etat> = {
   accueil: { ecart: 1.25, couches: [1, 1, 1], pile: 1, projet: 0, tour: 0 },
-  couche0: { ecart: 1.7, couches: [1, 0.12, 0.12], pile: 1, projet: 0, tour: 1.1 },
-  couche1: { ecart: 1.7, couches: [0.12, 1, 0.12], pile: 1, projet: 0, tour: 2.2 },
-  couche2: { ecart: 1.7, couches: [0.12, 0.12, 1], pile: 1, projet: 0, tour: 3.3 },
-  projet: { ecart: 0.6, couches: [0.3, 0.3, 0.3], pile: 0, projet: 1, tour: 4.4 },
-  vide: { ecart: 0.6, couches: [1, 1, 1], pile: 0, projet: 0, tour: 5 },
+  couches: { ecart: 1.6, couches: [1, 1, 1], pile: 1, projet: 0, tour: 1.1 },
+  projet: { ecart: 0.6, couches: [0.3, 0.3, 0.3], pile: 0, projet: 1, tour: 2.4 },
+  vide: { ecart: 0.6, couches: [1, 1, 1], pile: 0, projet: 0, tour: 4 },
   contact: { ecart: 0.85, couches: [1, 1, 1], pile: 1, projet: 0, tour: 6.28 },
 };
 
@@ -142,6 +141,9 @@ export function demarrer(canvas: HTMLCanvasElement) {
     return { ecart: m(a.ecart, b.ecart, t), couches: [0, 1, 2].map(i => m(a.couches[i], b.couches[i], t)) as Etat['couches'], pile: m(a.pile, b.pile, t), projet: m(a.projet, b.projet, t), tour: m(a.tour, b.tour, t) };
   };
   const viser = (): Etat => {
+    ETATS.couches.couches = [0, 1, 2].map(i => (i === choix.couche ? 1 : 0.12)) as Etat['couches'];
+    ETATS.couches.tour = 0.7 + choix.couche * 0.5;
+    ETATS.couches.ecart = etroit ? 0.9 : 1.6;
     const y = scrollY + innerHeight / 2;
     const i = reperes.findIndex(r => r.milieu > y);
     if (i === 0) return reperes[0].etat;
@@ -174,7 +176,7 @@ export function demarrer(canvas: HTMLCanvasElement) {
     const entree = calme ? 1 : 1 - Math.pow(1 - Math.min(t / 1.4, 1), 3);
 
     pile.visible = e.pile > 0.01;
-    pile.position.set(x, y + Math.sin(t * 0.8) * 0.08, 0);
+    pile.position.set(x, y + (etroit ? Math.max(0, 1.25 - e.ecart) * 1.2 : 0) + Math.sin(t * 0.8) * 0.08, 0);
     pile.scale.setScalar(Math.max(e.pile, 0.001) * taille);
     pile.rotation.set(suivi.y * 0.14, 0.62 + e.tour + Math.sin(t * 0.3) * 0.16 + suivi.x * 0.35, 0);
     const ecart = e.ecart * entree;
@@ -210,6 +212,7 @@ export function demarrer(canvas: HTMLCanvasElement) {
   observer.observe(document.body);
   addEventListener('resize', mesurer);
   addEventListener('scroll', redessiner, { passive: true });
+  addEventListener('couche', redessiner);
   addEventListener('pointermove', bouger, { passive: true });
   dessiner(performance.now());
   canvas.classList.add('prete');
@@ -219,6 +222,7 @@ export function demarrer(canvas: HTMLCanvasElement) {
     observer.disconnect();
     removeEventListener('resize', mesurer);
     removeEventListener('scroll', redessiner);
+    removeEventListener('couche', redessiner);
     removeEventListener('pointermove', bouger);
     scene.traverse(o => {
       if (o instanceof THREE.Mesh || o instanceof THREE.LineSegments) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); }

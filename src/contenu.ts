@@ -7,15 +7,17 @@ export const profil = {
   intro: "Je crée des applications web et mobiles, de l'interface à la base de données.",
   disponibilite: 'Disponible pour emploi, stage et freelance',
   github: 'https://github.com/BeluchyGracia841',
+  // Mets ta photo dans le dossier public, puis écris ici '/photo.jpg'.
+  photo: '',
   // Remplis ces champs pour afficher les liens dans la section Contact.
   linkedin: '',
   email: 'beluchygracia64@gmail.com',
 };
 
 export const couches = [
-  { nom: 'Interface', couleur: '#5ccfe6', outils: 'React, React Native, TypeScript', texte: "Ce que l'on voit et touche. Je construis les écrans du web avec React et ceux du mobile avec React Native." },
-  { nom: 'API', couleur: '#ffb454', outils: 'Node.js, Express', texte: "Ce qui relie tout. Je développe avec Node.js et Express les services qui répondent aux écrans." },
-  { nom: 'Données', couleur: '#a6e08a', outils: 'MongoDB', texte: "Ce qui reste. J'organise les informations de l'application et je les enregistre avec MongoDB." },
+  { nom: 'Interface', couleur: '#5ccfe6', outils: 'React, React Native, TypeScript', texte: "Les écrans du web et du mobile." },
+  { nom: 'API', couleur: '#ffb454', outils: 'Node.js, Express', texte: "Les services qui répondent aux écrans." },
+  { nom: 'Données', couleur: '#a6e08a', outils: 'MongoDB', texte: "Les informations, organisées et enregistrées." },
 ];
 
 export const meridian = {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { choisirCouche } from './couche';
 import { couches, meridian, profil, technologies } from './contenu';
 
 const teinte = (c: string) => ({ '--teinte': c }) as CSSProperties;
@@ -15,6 +16,37 @@ function Scene() {
     return () => { annule = true; arreter?.(); };
   }, []);
   return <canvas ref={ref} className="scene" aria-hidden="true" />;
+}
+
+function Couches() {
+  const [actif, setActif] = useState(0);
+  const [auto, setAuto] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => choisirCouche(actif), [actif]);
+  useEffect(() => {
+    if (!auto) return;
+    const id = setInterval(() => setActif(i => (i + 1) % couches.length), 3200);
+    return () => clearInterval(id);
+  }, [auto]);
+  // Dès que la personne choisit une couche, le défilement automatique s'arrête.
+  const choisir = (i: number) => { setAuto(false); setActif(i); };
+  return (
+    <section className="ecran" data-scene="couches">
+      <div className="colonne">
+        <h2>Ce que je construis</h2>
+        <ul className="couches">
+          {couches.map((c, i) => (
+            <li key={c.nom} style={teinte(c.couleur)}>
+              <button type="button" aria-pressed={i === actif} onClick={() => choisir(i)} onFocus={() => choisir(i)} onPointerEnter={e => e.pointerType === 'mouse' && choisir(i)}>
+                <strong>{c.nom}</strong>
+                <span>{c.texte}</span>
+                <em>{c.outils}</em>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }
 
 function Galerie() {
@@ -86,6 +118,7 @@ export default function App() {
       <main id="contenu">
         <section id="accueil" className="ecran" data-scene="accueil">
           <div className="colonne arrivee">
+            {profil.photo && <img className="photo" src={profil.photo} alt={`Portrait de ${profil.nom}`} width="104" height="104" />}
             <h1>{profil.nom}</h1>
             <p className="metier">{profil.metier}</p>
             <p className="intro">{profil.intro}</p>
@@ -97,20 +130,12 @@ export default function App() {
           </div>
         </section>
 
-        {couches.map((c, i) => (
-          <section key={c.nom} className="ecran" data-scene={`couche${i}`} style={teinte(c.couleur)}>
-            <div className="colonne">
-              <h2 className="couche">{c.nom}</h2>
-              <p className="intro">{c.texte}</p>
-              <p className="outils">{c.outils}</p>
-            </div>
-          </section>
-        ))}
+        <Couches />
 
         <section id="projet" className="ecran" data-scene="projet">
           <div className="colonne">
             <h2>Meridian</h2>
-            <p className="intro">Un journal de trading complet que j'ai conçu et développé : suivi des trades, risque, analyses, backtesting et rapports.</p>
+            <p className="intro">Un journal de trading complet que j'ai conçu et développé.</p>
             <div className="actions">
               <a className="bouton plein" href={meridian.demo}>Essayer Meridian</a>
               <a className="bouton" href={meridian.code}>Voir le code</a>
@@ -128,7 +153,7 @@ export default function App() {
 
         <section id="technologies" className="large" data-scene="vide">
           <h2>Technologies</h2>
-          <p className="intro">Les outils avec lesquels je travaille. En ce moment, j'apprends aussi la cybersécurité.</p>
+          <p className="intro">En ce moment, j'apprends aussi la cybersécurité.</p>
           <ul className="technos">{technologies.map((t, i) => <Cube key={t.nom} t={t} i={i} />)}</ul>
         </section>
 

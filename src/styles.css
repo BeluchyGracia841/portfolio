@@ -12,8 +12,7 @@ a { color: inherit; }
 .evitement { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 10px 16px; background: var(--or); color: var(--fond); transform: translateY(-200%); }
 .evitement:focus { transform: none; }
 
-.scene { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .8s;
-  background: radial-gradient(ellipse 42% 55% at 74% 48%, #17395466, transparent); }
+.scene { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .8s; }
 .scene.prete { opacity: 1; }
 
 .barre { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px var(--marge); background: linear-gradient(var(--fond) 55%, transparent); }
@@ -24,15 +23,22 @@ nav a { color: var(--doux); transition: color .2s; }
 nav a:hover { color: var(--or); }
 
 main { position: relative; z-index: 1; overflow-x: clip; }
-section { padding: 96px var(--marge); }
-.ecran { min-height: 100svh; display: flex; align-items: center; }
+section { padding: 44px var(--marge); scroll-margin-top: 40px; }
+.ecran { min-height: 66svh; display: flex; align-items: center; }
 .colonne { width: min(440px, 44vw); }
 h1, h2 { font-weight: 650; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
 h1 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); }
 h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .metier { margin-top: 10px; font-size: 1.2rem; color: var(--or); }
 .intro { margin-top: 18px; max-width: 46ch; color: var(--doux); font-size: 1.06rem; text-wrap: pretty; }
-.couche { color: var(--teinte); }
+#accueil { min-height: 88svh; }
+.photo { display: block; width: 104px; height: 104px; margin-bottom: 20px; border-radius: 50%; object-fit: cover; }
+.couches { list-style: none; padding: 0; margin: 18px 0 0 -16px; }
+.couches button { display: grid; gap: 2px; width: 100%; padding: 12px 16px; font: inherit; text-align: left; color: var(--doux); background: none; border: 0; border-radius: 10px; cursor: pointer; transition: background .3s; }
+.couches button[aria-pressed=true] { background: var(--surface); }
+.couches strong { font-size: 1.1rem; font-weight: 600; color: var(--texte); transition: color .3s; }
+.couches [aria-pressed=true] strong { color: var(--teinte); }
+.couches em { font-style: normal; font-size: .92rem; }
 .outils { margin-top: 20px; font-size: .95rem; font-weight: 550; color: var(--teinte, var(--or)); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .bouton { padding: 11px 20px; border: 1.5px solid var(--trait); border-radius: 9px; background: #0d1321cc; font-size: .97rem; font-weight: 600; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
@@ -49,8 +55,8 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 
 .large > * { max-width: 1240px; }
 .galerie { margin: 0 auto; }
-.plateau { perspective: 1500px; padding: 10px 0 34px; }
-.rotation { position: relative; width: min(100%, 780px); aspect-ratio: 16 / 10; margin: 0 auto; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; }
+.plateau { perspective: 1500px; padding: 0 0 20px; }
+.rotation { position: relative; width: min(100%, 680px); aspect-ratio: 16 / 10; margin: 0 auto; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; }
 .capture { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 0 0 1px var(--trait), 0 30px 60px #0009; cursor: pointer; transition: transform .8s cubic-bezier(.2,.75,.2,1), filter .8s; }
 .capture.devant { cursor: default; }
 .capture.droite { transform: translateX(34%) translateZ(-340px) rotateY(-30deg); filter: brightness(.5); }
@@ -61,12 +67,12 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .onglets button:hover { color: var(--texte); }
 .onglets button[aria-pressed=true] { color: var(--texte); border-color: var(--or); }
 .legende { margin-top: 10px; text-align: center; font-size: .88rem; color: var(--doux); }
-.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 64px; }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
 dt { font-weight: 600; } dd { margin-top: 4px; color: var(--doux); }
 
-.technos { list-style: none; padding: 0; margin-top: 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 16px; }
-.techno { --c: 82px; text-align: center; font-size: .97rem; }
-.techno span { display: block; margin-top: 34px; }
+.technos { list-style: none; padding: 0; margin-top: 36px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+.techno { --c: 54px; text-align: center; font-size: .92rem; }
+.techno span { display: block; margin-top: 24px; }
 .cube-vue { width: var(--c); height: var(--c); margin: 0 auto; perspective: 700px; }
 .cube-elan { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-24deg); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .techno:hover .cube-elan { transform: rotateX(-24deg) rotateY(180deg) scale3d(1.14, 1.14, 1.14); }
@@ -81,14 +87,14 @@ dt { font-weight: 600; } dd { margin-top: 4px; color: var(--doux); }
 footer { position: relative; z-index: 1; padding: 24px var(--marge); font-size: .88rem; color: var(--doux); }
 
 @media (max-width: 859px) {
-  .scene { background: radial-gradient(ellipse 80% 34% at 50% 30%, #17395466, transparent); }
-  .ecran { align-items: flex-end; padding-bottom: 48px; }
+  .ecran { align-items: flex-end; min-height: 0; padding: 45svh var(--marge) 28px; }
+  #accueil { min-height: 94svh; padding-top: 45svh; }
   .colonne { width: 100%; max-width: 520px; }
-  .points { grid-template-columns: 1fr; gap: 22px; margin-top: 44px; }
+  .points { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; }
   .capture.droite { transform: translateX(16%) translateZ(-240px) rotateY(-24deg); }
   .capture.gauche { transform: translateX(-16%) translateZ(-240px) rotateY(24deg); }
-  .technos { gap: 40px 6px; margin-top: 44px; }
-  .techno { --c: 50px; font-size: .84rem; } .techno span { margin-top: 24px; }
+  .technos { grid-template-columns: repeat(4, 1fr); gap: 28px 6px; margin-top: 30px; }
+  .techno { --c: 46px; font-size: .84rem; } .techno span { margin-top: 20px; }
   .barre { gap: 10px; } .barre a { font-size: .82rem; } nav { gap: 11px; }
   .onglets { gap: 0; } .onglets button { padding: 10px 9px; font-size: .9rem; }
 }
