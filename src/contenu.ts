@@ -8,7 +8,7 @@ export const profil = {
   disponibilite: 'Disponible pour emploi, stage et freelance',
   github: 'https://github.com/BeluchyGracia841',
   // Mets ta photo dans le dossier public, puis écris ici '/photo.jpg'.
-  photo: '',
+  photo: '/photo.jpg',
   // Remplis ces champs pour afficher les liens dans la section Contact.
   linkedin: '',
   email: 'beluchygracia64@gmail.com',

@@ -144,6 +144,7 @@ export function demarrer(canvas: HTMLCanvasElement) {
     ETATS.couches.couches = [0, 1, 2].map(i => (i === choix.couche ? 1 : 0.12)) as Etat['couches'];
     ETATS.couches.tour = 0.7 + choix.couche * 0.5;
     ETATS.couches.ecart = etroit ? 0.9 : 1.6;
+    ETATS.accueil.ecart = etroit ? 0.85 : 1.25;
     const y = scrollY + innerHeight / 2;
     const i = reperes.findIndex(r => r.milieu > y);
     if (i === 0) return reperes[0].etat;
